@@ -10,14 +10,14 @@ export default function Footer() {
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 0.4, ease: 'easeOut' }}
-      className="liquid-glass-footer w-full rounded-3xl p-6 md:p-10 text-white/85 mt-32 md:mt-64"
+      className="liquid-glass-footer w-full rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 text-white/85 mt-8 sm:mt-16 md:mt-32 lg:mt-64"
     >
       {/* ── Top grid ── */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 mb-10">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-8 md:mb-10">
 
         {/* Brand — col-span-5 */}
         <div className="md:col-span-5">
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center gap-3 mb-4 sm:mb-5">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="28"
@@ -30,22 +30,21 @@ export default function Footer() {
             </svg>
             <span className="text-2xl font-semibold text-white tracking-wide">VEX</span>
           </div>
-
           <p className="text-sm leading-relaxed max-w-sm text-white/80">
             VEX backs visionaries and deploys capital where it matters — investing, building, and advising the companies that define tomorrow's markets.
           </p>
         </div>
 
         {/* Links — col-span-7 */}
-        <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
 
           {/* Investing */}
           <div>
-            <p className="text-sm uppercase tracking-wider text-white font-semibold mb-5">Investing</p>
-            <ul className="space-y-3">
+            <p className="text-xs sm:text-sm uppercase tracking-wider text-white font-semibold mb-4 sm:mb-5">Investing</p>
+            <ul className="space-y-2.5 sm:space-y-3">
               {invest.map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-sm text-white/75 hover:text-white transition-colors duration-150">{item}</a>
+                  <a href="#" className="text-xs sm:text-sm text-white/75 hover:text-white transition-colors duration-150">{item}</a>
                 </li>
               ))}
             </ul>
@@ -53,23 +52,23 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <p className="text-sm uppercase tracking-wider text-white font-semibold mb-5">Services</p>
-            <ul className="space-y-3">
+            <p className="text-xs sm:text-sm uppercase tracking-wider text-white font-semibold mb-4 sm:mb-5">Services</p>
+            <ul className="space-y-2.5 sm:space-y-3">
               {services.map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-sm text-white/75 hover:text-white transition-colors duration-150">{item}</a>
+                  <a href="#" className="text-xs sm:text-sm text-white/75 hover:text-white transition-colors duration-150">{item}</a>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Legal */}
-          <div>
-            <p className="text-sm uppercase tracking-wider text-white font-semibold mb-5">Legal</p>
-            <ul className="space-y-3">
+          <div className="col-span-2 sm:col-span-1">
+            <p className="text-xs sm:text-sm uppercase tracking-wider text-white font-semibold mb-4 sm:mb-5">Legal</p>
+            <ul className="space-y-2.5 sm:space-y-3">
               {legal.map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-sm text-white/75 hover:text-white transition-colors duration-150">{item}</a>
+                  <a href="#" className="text-xs sm:text-sm text-white/75 hover:text-white transition-colors duration-150">{item}</a>
                 </li>
               ))}
             </ul>
@@ -79,11 +78,11 @@ export default function Footer() {
       </div>
 
       {/* ── Bottom bar ── */}
-      <div className="pt-6 border-t border-white/20 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="pt-5 sm:pt-6 border-t border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
         <p className="text-xs uppercase tracking-widest text-white/65">
           © {new Date().getFullYear()} VEX Capital. All rights reserved.
         </p>
-        <p className="text-xs uppercase tracking-widest text-white/65 max-w-xs text-center md:text-right">
+        <p className="text-xs uppercase tracking-widest text-white/65 sm:max-w-xs sm:text-right">
           Past performance is not indicative of future results. Not financial advice.
         </p>
       </div>

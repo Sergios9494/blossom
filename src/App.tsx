@@ -17,9 +17,26 @@ function LogoMark() {
   )
 }
 
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      {open ? (
+        <path d="M18 6 6 18M6 6l12 12" />
+      ) : (
+        <>
+          <path d="M3 6h18" />
+          <path d="M3 12h18" />
+          <path d="M3 18h18" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 export default function App() {
   const [mounted, setMounted] = useState(false)
   const [framesReady, setFramesReady] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const videoRef = useRef<HTMLVideoElement>(null)
   const videoBgRef = useRef<HTMLDivElement>(null)
@@ -211,10 +228,12 @@ export default function App() {
       </div>
 
       {/* ── 3. Nav ── */}
-      <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap">
-        <div className="liquid-glass flex items-center gap-6 rounded px-4 py-2.5" style={{ background: 'rgba(14, 12, 16, 0.45)' }}>
+      <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] md:w-auto max-w-[640px]">
+        <div className="liquid-glass flex items-center justify-between md:justify-start gap-4 md:gap-6 rounded px-4 py-2.5" style={{ background: 'rgba(14, 12, 16, 0.45)' }}>
           <LogoMark />
-          <div className="flex items-center gap-5">
+
+          {/* Desktop links */}
+          <div className="hidden md:flex items-center gap-5 whitespace-nowrap">
             {NAV_LINKS.map((link) => (
               <a
                 key={link}
@@ -225,7 +244,9 @@ export default function App() {
               </a>
             ))}
           </div>
-          <div className="flex items-center gap-3 ml-4">
+
+          {/* Desktop actions */}
+          <div className="hidden md:flex items-center gap-3 ml-4 whitespace-nowrap">
             <a
               href="#"
               className="text-sm font-body font-light text-white/70 hover:text-white transition-colors duration-200"
@@ -236,24 +257,69 @@ export default function App() {
               Try it free
             </button>
           </div>
+
+          {/* Mobile hamburger */}
+          <button
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="md:hidden flex items-center justify-center text-rose-50 -mr-1"
+            style={{ width: '44px', height: '44px' }}
+          >
+            <MenuIcon open={menuOpen} />
+          </button>
         </div>
+
+        {/* Mobile dropdown */}
+        {menuOpen && (
+          <div className="md:hidden liquid-glass rounded mt-2 px-3 py-2 flex flex-col" style={{ background: 'rgba(14, 12, 16, 0.85)' }}>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link}
+                href="#"
+                onClick={() => setMenuOpen(false)}
+                className="text-sm font-body font-normal text-rose-50 hover:text-white transition-colors duration-200 px-3 flex items-center"
+                style={{ minHeight: '44px' }}
+              >
+                {link}
+              </a>
+            ))}
+            <div className="border-t border-white/15 mt-1 pt-2 flex flex-col gap-2 px-1 pb-1">
+              <a
+                href="#"
+                onClick={() => setMenuOpen(false)}
+                className="text-sm font-body font-light text-white/70 hover:text-white transition-colors duration-200 px-3 flex items-center"
+                style={{ minHeight: '44px' }}
+              >
+                Sign in
+              </a>
+              <button
+                onClick={() => setMenuOpen(false)}
+                className="liquid-glass-strong text-sm font-body font-medium text-white rounded px-4 py-3 transition-all duration-200 active:scale-[0.97]"
+              >
+                Try it free
+              </button>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* ── 4. Bottom row ── */}
       <div
-        className={`fixed bottom-12 left-0 right-0 px-10 flex items-end justify-between z-20 transition-all duration-1000 delay-300 ${
+        className={`fixed bottom-8 md:bottom-12 left-0 right-0 px-6 md:px-10 flex items-end justify-center md:justify-between z-20 transition-all duration-1000 delay-300 ${
           mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
-        {/* Left caption — liquid glass pill */}
-        <div className="liquid-glass-strong rounded px-4 py-3 max-w-[220px]">
+        {/* Left caption — liquid glass pill (desktop only) */}
+        <div className="hidden md:block liquid-glass-strong rounded px-4 py-3 max-w-[220px]">
           <p className="text-sm font-body font-normal text-white leading-relaxed">
             Every arrangement is hand-crafted with seasonal blooms, cut fresh the morning of delivery.
           </p>
         </div>
 
         {/* Center CTAs */}
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-0 flex items-center gap-3">
+        <div className="static md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0 flex items-center gap-3">
           <button className="group relative bg-white text-black text-sm font-body font-medium rounded px-6 py-3 overflow-hidden active:scale-[0.97] transition-all duration-200 shadow-[0_0_0_0_rgba(255,255,255,0)] hover:shadow-[0_0_24px_4px_rgba(255,255,255,0.25)] hover:scale-[1.03]">
             <span className="relative z-10">Order now</span>
             <span className="absolute inset-0 bg-gradient-to-b from-white to-white/85 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
@@ -263,8 +329,8 @@ export default function App() {
           </button>
         </div>
 
-        {/* Right caption — liquid glass pill */}
-        <div className="liquid-glass-strong rounded px-4 py-3 max-w-[220px]">
+        {/* Right caption — liquid glass pill (desktop only) */}
+        <div className="hidden md:block liquid-glass-strong rounded px-4 py-3 max-w-[220px]">
           <p className="text-sm font-body font-normal text-white leading-relaxed text-right">
             Same-day delivery available. Tell us the occasion and we'll handle the rest.
           </p>

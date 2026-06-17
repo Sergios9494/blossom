@@ -105,8 +105,18 @@ body {
   font-size: clamp(96px, 18vw, 280px);
   line-height: 0.92;
   letter-spacing: -0.02em;
-  color: white;
+  color: #fff1f2;
   text-align: center;
+}
+
+/* ─── Lightbox fade-in ─── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[fadeIn_0\.2s_ease-out\] { animation: none !important; }
 }
 
 /* ─── CTA section dark card border ─── */

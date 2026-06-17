@@ -1,5 +1,22 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Flower2, Heart, Leaf, Sun, Sprout } from 'lucide-react';
+
+function ExpandIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </svg>
+  );
+}
+
+function CloseIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12" />
+    </svg>
+  );
+}
 
 interface Option {
   title: string;
@@ -44,9 +61,12 @@ const options: Option[] = [
 const InteractiveSelector: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [animatedOptions, setAnimatedOptions] = useState<number[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const handleOptionClick = (index: number) => {
+    // First tap on an inactive panel expands it; tapping the active one opens the lightbox.
     if (index !== activeIndex) setActiveIndex(index);
+    else setLightboxIndex(index);
   };
 
   useEffect(() => {
@@ -56,6 +76,19 @@ const InteractiveSelector: React.FC = () => {
     });
     return () => timers.forEach(clearTimeout);
   }, []);
+
+  // Lightbox: lock body scroll + close on Escape while open
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setLightboxIndex(null); };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxIndex]);
 
   return (
     <div className="relative flex flex-col items-center bg-rose-50 text-stone-900 pt-4 pb-28 px-6 overflow-hidden">
@@ -152,9 +185,69 @@ const InteractiveSelector: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            {/* Expand affordance — visible on the active panel */}
+            <button
+              type="button"
+              aria-label={`Enlarge ${option.title}`}
+              onClick={(e) => { e.stopPropagation(); setLightboxIndex(index); }}
+              className="absolute top-3 right-3 z-20 flex items-center justify-center rounded-full text-white transition-all duration-300 hover:bg-black/70 active:scale-95"
+              style={{
+                width: '44px', height: '44px',
+                background: 'rgba(20,20,20,0.55)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255,255,255,0.25)',
+                opacity: activeIndex === index ? 1 : 0,
+                pointerEvents: activeIndex === index ? 'auto' : 'none',
+              }}
+            >
+              <ExpandIcon size={18} />
+            </button>
           </div>
         ))}
       </div>
+
+      {/* ── Lightbox ── */}
+      {lightboxIndex !== null && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={options[lightboxIndex].title}
+          onClick={() => setLightboxIndex(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 animate-[fadeIn_0.2s_ease-out]"
+          style={{ background: 'rgba(10,8,10,0.82)', backdropFilter: 'blur(8px)' }}
+        >
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => setLightboxIndex(null)}
+            className="fixed top-5 right-5 z-[101] flex items-center justify-center rounded-full text-white transition-all duration-200 hover:bg-white/20 active:scale-95"
+            style={{ width: '48px', height: '48px', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.25)' }}
+          >
+            <CloseIcon size={22} />
+          </button>
+
+          <figure
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-3xl w-full flex flex-col items-center"
+          >
+            <img
+              src={options[lightboxIndex].image}
+              alt={options[lightboxIndex].title}
+              className="w-full h-auto max-h-[78vh] object-contain rounded-2xl shadow-2xl"
+            />
+            <figcaption className="mt-4 text-center px-4">
+              <div className="font-heading italic text-white text-2xl md:text-3xl leading-none">
+                {options[lightboxIndex].title}
+              </div>
+              <div className="mt-1 text-sm md:text-base text-white/70 font-body">
+                {options[lightboxIndex].description}
+              </div>
+            </figcaption>
+          </figure>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 };

@@ -4,10 +4,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Helvetica Regular', 'Inter', 'sans-serif'],
+        heading: ['Instrument Serif', 'serif'],
+        body: ['Barlow', 'sans-serif'],
+        dirtyline: ['Dirtyline', 'sans-serif'],
       },
+      borderRadius: { DEFAULT: '9999px' },
     },
   },
   plugins: [],
 }
-

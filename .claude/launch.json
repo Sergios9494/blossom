@@ -1,11 +1,1 @@
-{
-  "version": "0.0.1",
-  "configurations": [
-    {
-      "name": "hero-section",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5174", "--host"],
-      "port": 5174
-    }
-  ]
-}
+{"version":"0.0.1","configurations":[{"name":"hero-section","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","--host","--port","5173"],"port":5173}]}
